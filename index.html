@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fintech Cloud | Instant Payday & Short-Term Loans</title>
+  <style>
+    /* =========================================
+       1. COLOUR PALETTE & RESET
+       ========================================= */
+    :root {
+      --bg-dark: #0A1628;         /* Deep Corporate Navy */
+      --bg-card-dark: #132238;    /* Elevated Navy Card */
+      --bg-light: #F4F7FA;        /* Clean Cool Off-White */
+      --text-dark: #0F172A;       /* Primary Dark Ink */
+      --text-light: #F8FAFC;      /* Crisp White Text */
+      --text-muted: #94A3B8;      /* Slate Muted Text */
+      --text-muted-dark: #475569; /* Secondary Slate Text */
+      --accent: #00C896;          /* FinTech Mint Green */
+      --accent-hover: #00A87E;    /* Deep Mint Green */
+      --border-dark: rgba(255, 255, 255, 0.12);
+      --border-light: #DCE4EC;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    h1, h2, h3 {
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 4.8vw, 3.6rem);
+      letter-spacing: -0.025em;
+      color: var(--text-light);
+    }
+
+    h2 {
+      font-size: clamp(1.85rem, 3.5vw, 2.4rem);
+      margin-bottom: 0.9rem;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* =========================================
+       2. STICKY NAVIGATION BAR
+       ========================================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(10, 22, 40, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 74px;
+    }
+
+    .logo {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-light);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* =========================================
+       3. HERO SECTION (Payday Loan Pitch & Breakdown Card)
+       ========================================= */
+    .hero {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      padding: 5.5rem 0;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: rgba(0, 200, 150, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(0, 200, 150, 0.35);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.35rem 0.9rem;
+      border-radius: 50px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin: 1.25rem 0 2.25rem;
+      max-width: 540px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #06281E;
+      font-weight: 700;
+      padding: 0.95rem 2rem;
+      border-radius: 8px;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    /* Transparent Loan Sample Card */
+    .loan-card {
+      background-color: var(--bg-card-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+    }
+
+    .loan-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .instant-tag {
+      background-color: rgba(0, 200, 150, 0.16);
+      color: var(--accent);
+      padding: 0.25rem 0.7rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .loan-amount {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--text-light);
+      margin-bottom: 0.2rem;
+    }
+
+    .loan-caption {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .loan-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.8rem 0;
+      border-top: 1px solid var(--border-dark);
+      font-size: 0.925rem;
+    }
+
+    .loan-row span {
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       4. CONTENT SECTION 1: KEY FEATURES
+       ========================================= */
+    .section {
+      padding: 5.5rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted-dark);
+      font-size: 1.05rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .feature-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 2.25rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(10, 22, 40, 0.06);
+    }
+
+    .step-badge {
+      display: inline-block;
+      background-color: rgba(0, 200, 150, 0.14);
+      color: #008A68;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+      margin-bottom: 1.1rem;
+    }
+
+    .feature-card p {
+      color: var(--text-muted-dark);
+      font-size: 0.95rem;
+    }
+
+    /* =========================================
+       5. CONTENT SECTION 2: HOW IT WORKS & TRUST
+       ========================================= */
+    .process-section {
+      background-color: #FFFFFF;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .process-text p {
+      color: var(--text-muted-dark);
+      margin-bottom: 1.25rem;
+    }
+
+    .metrics-row {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .metric-item h4 {
+      font-size: 1.7rem;
+      color: var(--text-dark);
+    }
+
+    .metric-item span {
+      font-size: 0.85rem;
+      color: var(--text-muted-dark);
+    }
+
+    .testimonial-card {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      padding: 2.5rem;
+      border-radius: 14px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .quote-text {
+      font-size: 1.08rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      color: #E2E8F0;
+    }
+
+    .client-name {
+      font-weight: 700;
+      color: var(--text-light);
+    }
+
+    .client-role {
+      font-size: 0.85rem;
+      color: var(--accent);
+    }
+
+    /* =========================================
+       6. FOOTER
+       ========================================= */
+    footer {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      padding: 4rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .footer-brand p {
+      color: var(--text-muted);
+      max-width: 330px;
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 3.5rem;
+    }
+
+    .footer-col h4 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+      color: var(--text-light);
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li {
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-col a {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    .footer-col a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       7. RESPONSIVE MEDIA QUERY (Mobile)
+       ========================================= */
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+        height: auto;
+        padding: 1rem 1.5rem;
+        gap: 0.75rem;
+      }
+
+      .nav-links {
+        gap: 1.25rem;
+      }
+
+      .hero {
+        padding: 3.5rem 0;
+      }
+
+      .hero-grid,
+      .features-grid,
+      .process-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .metrics-row {
+        gap: 1.5rem;
+      }
+
+      .footer-grid {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY NAVIGATION BAR -->
+  <header>
+    <div class="container nav-container">
+      <a href="#" class="logo">Fintech<span>Cloud</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#features">Loan Terms</a></li>
+          <li><a href="#process">How It Works</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill-tag">100% Paperless • Instant Bank Disbursal</span>
+          <h1>Instant payday loans when you need cash before salary day.</h1>
+          <p>Designed for salaried professionals across India. Transparent short-term credit with upfront terms, zero paperwork, and direct bank transfer in minutes.</p>
+          <a href="#features" class="btn-primary">Check Loan Terms</a>
+        </div>
+
+        <!-- Sample Payday Loan Breakdown Card -->
+        <div class="loan-card">
+          <div class="loan-card-top">
+            <span>Sample Payday Loan Summary</span>
+            <span class="instant-tag">Instant Approval</span>
+          </div>
+          <div class="loan-amount">₹20,000</div>
+          <div class="loan-caption">Sample 15-Day Short-Term Payday Tenure</div>
+
+          <div class="loan-row">
+            <span>Processing Fee (PF)</span>
+            <strong>10% (₹2,000)</strong>
+          </div>
+          <div class="loan-row">
+            <span>Daily Rate of Interest (ROI)</span>
+            <strong>1% per day</strong>
+          </div>
+          <div class="loan-row">
+            <span>Disbursal Speed</span>
+            <strong style="color: #00C896;">Under 10 Minutes</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENT SECTION 1: LOAN FEATURES & TRANSPARENCY -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Clear terms, zero surprises</h2>
+          <p>Every payday loan comes with upfront fee visibility before you confirm your disbursal.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <span class="step-badge">10% Flat PF</span>
+            <h3>Transparent Processing Fee</h3>
+            <p>A straightforward 10% one-time processing fee deducted upfront, with full sanction letter disclosure before transfer.</p>
+          </div>
+
+          <div class="feature-card">
+            <span class="step-badge">1% Daily ROI</span>
+            <h3>Pay Only for Days Used</h3>
+            <p>Simple 1% daily rate of interest calculated strictly for your short-term tenure until your next salary credit.</p>
+          </div>
+
+          <div class="feature-card">
+            <span class="step-badge">Instant Credit</span>
+            <h3>Direct Account Transfer</h3>
+            <p>Complete quick digital KYC and salary verification online to receive funds directly in your bank account 24/7.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENT SECTION 2: PROCESS & BORROWER TRUST -->
+    <section id="process" class="section process-section">
+      <div class="container process-grid">
+        <div class="process-text">
+          <h2>Built for salaried professionals.</h2>
+          <p>Unexpected medical bills, rent deadlines, or urgent travel shouldn't have to wait until month-end. Fintech Cloud bridges the gap between paydays with fast digital underwriting.</p>
+          <div class="metrics-row">
+            <div class="metric-item">
+              <h4>10 Min</h4>
+              <span>Avg. Disbursal</span>
+            </div>
+            <div class="metric-item">
+              <h4>100%</h4>
+              <span>Digital KYC</span>
+            </div>
+            <div class="metric-item">
+              <h4>7–30 Days</h4>
+              <span>Flexible Tenure</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <p class="quote-text">"Needed urgent funds mid-month before my salary arrived. Verification took five minutes and the amount hit my account right away with clear repayment figures."</p>
+          <div class="client-name">Amit Sharma</div>
+          <div class="client-role">Salaried Borrower, Noida</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">Fintech<span>Cloud</span></a>
+          <p>Sector 63, Noida, Uttar Pradesh • Fast, transparent digital lending solutions for salaried individuals.</p>
+        </div>
+
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="mailto:support@fintechcloud.in">support@fintechcloud.in</a></li>
+              <li><a href="tel:+911204112233">+91 120 411 2233</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Connect</h4>
+            <ul>
+              <li><a href="https://linkedin.com/in/pragya-tripathi" target="_blank">LinkedIn</a></li>
+              <li><a href="https://github.com/Pragya63" target="_blank">GitHub</a></li>
+              <li><a href="#">X (Twitter)</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 Fintech Cloud. UI Concept & Frontend Implementation by Pragya Tripathi.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
